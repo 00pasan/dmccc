@@ -1,0 +1,36 @@
+const alerts = [
+    {
+        type: "red",
+        title: "🔴 Red Alert: Landslide Warning (Ratnapura & Kegalle)",
+        description: "Heavy rainfall expected over the next 24 hours. Residents in landslide-prone slopes should evacuate immediately."
+    },
+    {
+        type: "amber",
+        title: "🟠 Amber Alert: Rising Water Levels (Kelani River)",
+        description: "Low-lying areas in Colombo and Gampaha districts are advised to remain vigilant for minor flooding."
+    }
+];
+
+const alertsList = document.getElementById('alerts-list');
+
+// Display Alerts
+alerts.forEach(alert => {
+    const card = document.createElement('div');
+    card.className = `alert-card ${alert.type}`;
+    card.innerHTML = `
+        <h3>${alert.title}</h3>
+        <p>${alert.description}</p>
+    `;
+    alertsList.appendChild(card);
+});
+
+// Handle Form Submit
+document.getElementById('dmcForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const district = document.getElementById('district').value;
+    const msg = document.getElementById('msg');
+    
+    msg.textContent = `✅ Thank you ${name}. Your report for ${district} has been submitted!`;
+    this.reset();
+});

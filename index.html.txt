@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMC | Disaster Management Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="hotline-bar">
+        🚨 Emergency Hotline: 117 | 🚑 Ambulance: 1990 | 🚓 Police: 119
+    </div>
+
+    <header>
+        <h1>Disaster Management Center (DMC)</h1>
+        <p>Early Warning & Emergency Response Portal</p>
+    </header>
+
+    <main class="container">
+        <!-- Live Alerts -->
+        <section>
+            <h2 class="section-title">Active Weather & Disaster Alerts</h2>
+            <div id="alerts-list"></div>
+        </section>
+
+        <!-- Quick Incident Report -->
+        <section class="report-box">
+            <h2 class="section-title">Report an Emergency</h2>
+            <form id="dmcForm">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="district">District</label>
+                    <select id="district" required>
+                        <option value="">Select District</option>
+                        <option value="Colombo">Colombo</option>
+                        <option value="Gampaha">Gampaha</option>
+                        <option value="Kalutara">Kalutara</option>
+                        <option value="Kandy">Kandy</option>
+                        <option value="Ratnapura">Ratnapura</option>
+                        <option value="Galle">Galle</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="details">Emergency Details</label>
+                    <textarea id="details" rows="3" placeholder="Location and type of disaster (Flood, Landslide, Tree fall)..." required></textarea>
+                </div>
+                <button type="submit">Send Report</button>
+                <div id="msg"></div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 Disaster Management Center. Hosted on GitHub Pages.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
